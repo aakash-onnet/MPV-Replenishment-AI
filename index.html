@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Replenishment Demo Scope</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a scoping brief a functional manager answers and signs off
+   IDEA a project brief with the demo storyline drawn as one route of stations
+   PICTURE the five-step demo route across the title band, "later" items parked beside it
+   COLOUR oxford blue band, white panels, magenta for what is in the demo
+   TYPE Red Hat Display 700 + Red Hat Text
+   LAYOUT laptop: title and ask over a full-width route; phone: title, vertical route, then sections */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0f1730,#e8ecf6);--soft:light-dark(#4a5470,#a9b3cc);--line:light-dark(#dfe3ec,#22305a);--panel:light-dark(#f4f6fb,#0d1a3d);--band:#0b1f4b;--bandink:#ffffff;--mag:#e0115f;--magsoft:light-dark(#fde7ef,#3a0d24)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}
+h2{font-size:26px;margin-bottom:10px}
+h3{font-size:18px;margin:22px 0 8px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:var(--bandink)}
+.top .lede{font-size:18px;max-width:62ch;margin:14px 0 0;color:#d6ddf0}
+.top .lede b{color:#fff}
+.route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:34px;position:relative;list-style:none;padding:0}
+.route::before{content:"";position:absolute;left:4%;right:4%;top:22px;height:4px;background:var(--mag);border-radius:2px}
+.route li{position:relative;background:#fff;color:#0f1730;border-radius:10px;padding:56px 14px 16px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.route li::before{content:"";position:absolute;top:12px;left:14px;width:24px;height:24px;border-radius:50%;background:var(--mag);border:4px solid #fff;box-shadow:0 0 0 2px var(--mag)}
+.route b{display:block;font-family:"Red Hat Display",sans-serif;font-size:17px;line-height:1.2;margin-bottom:4px}
+.route span{font-size:14px;color:#4a5470}
+.later{margin-top:18px;font-size:14px;color:#c3cbe3}
+.later b{color:#fff;font-weight:600}
+section+section{border-top:1px solid var(--line)}
+.intro{color:var(--soft);max-width:70ch;margin:0 0 18px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.box.in{background:var(--magsoft);border-color:color-mix(in srgb,var(--mag) 35%,transparent)}
+.box h3{margin-top:0}
+.box ul{margin:0;padding-left:20px}
+.box li{margin:4px 0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--soft);font-size:14px;border-bottom:2px solid var(--ink);padding:8px 10px}
+td{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}
+td.q{font-weight:600;width:38%}
+td.q i{font-style:normal;color:var(--mag);margin-right:6px;white-space:nowrap}
+td.d{color:var(--soft);width:26%}
+tr.grp td{background:var(--panel);font-family:"Red Hat Display",sans-serif;font-weight:700;font-size:15px;padding:8px 10px}
+.tasks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.task{border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.task h3{margin:0 0 6px}
+.task p{margin:0 0 8px;color:var(--soft);font-size:15px}
+.task ul{margin:0;padding-left:20px;font-size:15px}
+.task li{margin:5px 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--mag);color:#fff;vertical-align:2px;margin-left:6px}
+.tag.ex{background:var(--panel);color:var(--soft);border:1px solid var(--line)}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+@media(max-width:900px){.route{grid-template-columns:minmax(0,1fr);gap:10px}.route::before{left:24px;right:auto;top:20px;bottom:20px;width:4px;height:auto}.route li{padding:14px 14px 14px 56px}.route li::before{top:14px;left:12px}.tasks{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cols{grid-template-columns:minmax(0,1fr)}table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;width:auto}.stack td.d::before{content:"Suggested default: ";font-weight:600;color:var(--ink)}.stack td.w::before{content:"Why: ";font-weight:600}.stack tr.grp{padding:0}}
+</style>
+</head>
+<body>
+
+<header class="band top">
+  <div class="wrap">
+    <h1>AI Replenishment: first demo scope</h1>
+    <p class="lede">The first demo should show <b>one retail company getting ready for Chinese New Year</b>: the system forecasts the peak, orders ahead of it, sets safety stock by product importance, and flags stock that isn't selling. <b>Please answer the 16 questions below</b> so we can freeze the scope. Each has a suggested default, so “agree” is a valid answer.</p>
+    <ol class="route" aria-label="Demo storyline">
+      <li><b>Two years of history</b><span>Generated test data covering seasons, fast and slow sellers, and dead stock</span></li>
+      <li><b>Forecast with seasons</b><span>The CNY and Hari Raya peaks are learned from last year, not typed in</span></li>
+      <li><b>Order ahead of the event</b><span>Min rises before CNY, so stock arrives in time</span></li>
+      <li><b>Safety stock by importance</b><span>Key products get a higher availability target than minor ones</span></li>
+      <li><b>Planner reviews and approves</b><span>Each change comes with an AI explanation. Large changes need approval, and risky stock is listed.</span></li>
+    </ol>
+    <p class="later"><b>Later, not in the demo:</b> B2B sale-order demand, supplier email agent, chatbot tools, daily digest, stock transfers between warehouses, promotions, shelf life, history import.</p>
+  </div>
+</header>
+
+<main>
+<section class="band">
+  <div class="wrap">
+    <h2>The demo proves the core idea and nothing more</h2>
+    <p class="intro">Everything in the demo builds on the existing <code>mvp_replenish_ai</code> module and Odoo's standard reordering rules. Agent features come after the numbers are trusted.</p>
+    <div class="cols">
+      <div class="box in">
+        <h3>In the first demo</h3>
+        <ul>
+          <li>One retail company: 3 outlets, about 30 products, 2 years of generated history</li>
+          <li>Forecast per product and outlet, with weekday pattern, trend and season</li>
+          <li>Events (CNY, Hari Raya) raise Min <em>before</em> the event, by the amount learned from last year</li>
+          <li>Safety stock from a target availability per product class (A, B, C)</li>
+          <li>Min, Max and To Order on standard Odoo reordering rules, each with a plain-language explanation</li>
+          <li>Planner approval for large changes. Small changes apply automatically.</li>
+          <li>Lists of products at risk of running out, overstocked, and not selling (dead stock)</li>
+          <li>Before/after comparison over last CNY: stockout days and stock value, old rules vs. new <span class="tag ex">if time allows</span></li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>After the demo</h3>
+        <ul>
+          <li>B2B customers: demand measured from sale orders and backorders</li>
+          <li>Real supplier lead times learned from purchase receipts</li>
+          <li>Supplier email agent that updates PO dates (n8n + local AI)</li>
+          <li>Chatbot questions such as “why did Min change for this product?”</li>
+          <li>Daily exception digest by email or Telegram</li>
+          <li>Transfers between outlets before buying more</li>
+          <li>Promotions, shelf-life limits, shelf capacity</li>
+          <li>Forecasts for new products based on similar ones (pgvector)</li>
+          <li>Importing sales history from a customer's old system</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Questions for the functional manager</h2>
+    <p class="intro">These are business decisions that change what we build. Reply with the question number and “agree” or your answer.</p>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>Question</th><th>Why it matters</th><th>Suggested default</th></tr></thead>
+        <tbody>
+          <tr class="grp"><td colspan="3">Business and audience</td></tr>
+          <tr><td class="q"><i>Q1</i>Who is the first demo for: internal management or a specific prospect?</td><td class="w">Decides the industry, products and data we generate.</td><td class="d">Internal, generic FMCG retail</td></tr>
+          <tr><td class="q"><i>Q2</i>Which business type comes first: POS retail chain, B2B distributor, or both?</td><td class="w">Demand is measured differently. POS loses sales silently during a stockout; B2B shows them as backorders.</td><td class="d">POS retail chain</td></tr>
+          <tr><td class="q"><i>Q3</i>What kind of products: grocery with expiry dates, hardware, fashion?</td><td class="w">Changes the seasons and whether shelf life matters.</td><td class="d">FMCG without lot or expiry tracking</td></tr>
+          <tr><td class="q"><i>Q4</i>Which seasons and events must the demo show?</td><td class="w">Each event needs history in the generated data.</td><td class="d">CNY and Hari Raya</td></tr>
+          <tr><td class="q"><i>Q5</i>How are outlets supplied: from a central warehouse by transfer, or directly from vendors?</td><td class="w">Transfers need a second level of planning.</td><td class="d">Directly from vendors (works today)</td></tr>
+          <tr class="grp"><td colspan="3">Stock policy</td></tr>
+          <tr><td class="q"><i>Q6</i>What availability should we aim for, and should it differ by product class?</td><td class="w">This is the trade-off between stockouts and overstock.</td><td class="d">A 98%, B 95%, C 90%</td></tr>
+          <tr><td class="q"><i>Q7</i>When may the AI apply changes on its own, and who approves the rest?</td><td class="w">Defines the approval step and who sees it.</td><td class="d">Automatic within ±30%. Larger changes go to the Inventory Manager.</td></tr>
+          <tr><td class="q"><i>Q8</i>What counts as overstock and as dead stock, and what should happen to it?</td><td class="w">Sets the thresholds for the risk lists.</td><td class="d">Over 60 days of stock = overstock. No sale in 90 days = dead stock. Report only.</td></tr>
+          <tr><td class="q"><i>Q9</i>Which order constraints must the demo respect: minimum order quantity, case packs, fixed order days?</td><td class="w">Affects how Max and To Order are rounded.</td><td class="d">Case packs and weekly order days (already supported)</td></tr>
+          <tr><td class="q"><i>Q10</i>Should the AI only set Min and Max, or also create draft RFQs?</td><td class="w">RFQs need the Purchase app and grouping by vendor.</td><td class="d">Min, Max and To Order only</td></tr>
+          <tr class="grp"><td colspan="3">Data</td></tr>
+          <tr><td class="q"><i>Q11</i>How much history will real customers have, and where is it: Odoo, an old system, Excel?</td><td class="w">Decides when we need the history import.</td><td class="d">Odoo only for the demo. Import later.</td></tr>
+          <tr><td class="q"><i>Q12</i>For POS customers: is stock updated in real time or when the session closes?</td><td class="w">Session-close posting dates all of a day's sales at closing time.</td><td class="d">Real time</td></tr>
+          <tr><td class="q"><i>Q13</i>Do customers use lots and expiry dates?</td><td class="w">Needed for shelf-life limits later.</td><td class="d">Not in the demo</td></tr>
+          <tr class="grp"><td colspan="3">Demo success</td></tr>
+          <tr><td class="q"><i>Q14</i>Which results must the demo prove?</td><td class="w">We will design the data and screens around them.</td><td class="d">Fewer stockout days, lower stock value, an explanation for every product</td></tr>
+          <tr><td class="q"><i>Q15</i>Should we present local AI (data stays on our server) as a selling point?</td><td class="w">Changes how the AI part is presented.</td><td class="d">Yes</td></tr>
+          <tr><td class="q"><i>Q16</i>Does the demo need notifications, or only Odoo screens?</td><td class="w">Notifications bring n8n into the demo.</td><td class="d">Odoo screens only</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Work on the Odoo side</h2>
+    <p class="intro">All of this is needed for the demo unless marked otherwise. Forecasting itself runs in the Python ETL. Odoo stores the results, applies the policy, and shows them to the planner.</p>
+    <div class="tasks">
+      <div class="task"><h3>Fix events to apply ahead of time</h3><p>Today an event only counts while it is happening, so stock arrives late.</p><ul>
+        <li><code>_active_events</code> looks at today through today + lead + cover days, not only today</li>
+        <li>Event fields for build-up days before and a dip after</li>
+        <li>Test: Min rises two weeks before CNY</li></ul></div>
+      <div class="task"><h3>Safety stock from availability targets</h3><p>Replaces the fixed safety days.</p><ul>
+        <li>Outlet group: method (fixed days or service level) and a target per class A, B, C</li>
+        <li><code>_summarize</code> also returns the day-to-day spread of demand</li>
+        <li>Safety stock = z × √(lead days × demand variance), with z from Python's <code>statistics.NormalDist</code></li>
+        <li>Nightly ABC class per product and warehouse, from 90-day sales value</li></ul></div>
+      <div class="task"><h3>Store forecasts from the ETL</h3><p>A new model the Python job writes to.</p><ul>
+        <li><code>mvp.replenish.ai.forecast</code>: product, location, date, expected qty, high qty, model, created on</li>
+        <li>Reordering rules use the forecast over lead + cover days. They fall back to today's average if no forecast exists.</li>
+        <li>Graph of history against forecast on the product and the rule</li></ul></div>
+      <div class="task"><h3>Approval before applying</h3><p>Today the module writes Min and Max directly.</p><ul>
+        <li>Run states: proposed, approved, rejected, applied</li>
+        <li>Automatic limit (% change) in settings. Larger changes wait for approval.</li>
+        <li>Approve and Reject buttons, bulk approve from the list, a “Waiting approval” filter</li></ul></div>
+      <div class="task"><h3>Risk lists for planners</h3><p>Stockout risk, overstock and dead stock in one place.</p><ul>
+        <li>Rule fields: days of stock left, expected stockout date, last sale date</li>
+        <li>Filters on the Replenishment list: At risk, Overstock, Dead stock</li>
+        <li>Dead-stock report (an SQL view over stock), which also finds products without a reordering rule</li>
+        <li>Thresholds in settings</li></ul></div>
+      <div class="task"><h3>Give the AI a narrower role</h3><p>The code calculates the numbers. The model explains them.</p><ul>
+        <li>New prompt: explain the change, flag anything unusual, never produce quantities</li>
+        <li>Keep the existing response limits and run history</li></ul></div>
+      <div class="task"><h3>Demo data module</h3><p>A separate module, never installed for customers.</p><ul>
+        <li><code>mvp_replenish_ai_demo</code>, depending on stock, sale, purchase (and point_of_sale if the answer to Q2 is POS)</li>
+        <li>Company, 3 outlets, outlet group, vendors, about 30 products, one per scenario</li>
+        <li>Two years of sales and receipts processed in date order, with dates moved back so stock history stays consistent</li>
+        <li>Event calendar and a rerunnable wizard with a fixed random seed</li></ul></div>
+      <div class="task"><h3>Integration and security</h3><p>So the ETL and, later, n8n can talk to Odoo safely.</p><ul>
+        <li>An integration user with an API key, allowed only to read history and write forecasts</li>
+        <li>Odoo 19 external API (JSON-2) for the ETL</li>
+        <li>Access rights for the new models</li>
+        <li>Tests for events, safety stock, approval and the risk fields</li></ul></div>
+    </div>
+    <p class="note">Outside Odoo, for the same demo: a nightly Python forecasting job (statsforecast), the Ollama model that writes explanations, and a run order of forecast job at 01:00, then the Odoo scheduled action at 02:00. n8n is not needed until the digest and the email agent.</p>
+  </div>
+</section>
+</main>
+
+</body>
+</html>
